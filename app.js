@@ -1,21 +1,41 @@
 alert(" For Calculate Your Grade,Please Enter Your Marks:");
+// variables declaration
+
+let firstlanguage;
+let secondLanguage;
+let maths;
+let science;
+let social;
+let totalMarks;
 
 // Taking input from User
+function takingInputs() {
+  firstlanguage = parseInt(prompt("First Language:"));
+  secondLanguage = parseInt(prompt("Second Language:"));
+  maths = parseInt(prompt("Maths:"));
+  science = parseInt(prompt("Science:"));
+  social = parseInt(prompt("Social"));
+}
 
-let firstlanguage = parseInt(prompt("First Language:"));
-let secondLanguage = parseInt(prompt("Second Language:"));
-let maths = parseInt(prompt("Maths:"));
-let science = parseInt(prompt("Science:"));
-let social = parseInt(prompt("Social"));
+// calling input function
 
-// Total marks calculations
+takingInputs();
 
-let totalMarks = firstlanguage + secondLanguage + maths + science + social;
-document.write(`Your total marks are ${totalMarks}`);
+// confirm marks from user
+
+let isConfirmed = confirm("Do you want to proceed :");
+if (isConfirmed) {
+  totalMarks = firstlanguage + secondLanguage + maths + science + social;
+  document.write(`Your total marks are ${totalMarks}`);
+} else {
+  takingInputs();
+  totalMarks = firstlanguage + secondLanguage + maths + science + social;
+  document.write(`Your total marks are ${totalMarks}`);
+}
 
 //Average marks calculations
 let averageMarks = totalMarks / 5;
-document.write(`Your total average is ${averageMarks}`);
+alert(`Your total average is ${averageMarks}`);
 
 //Grade calculation
 
